@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { ExecFn } from '../src/cli-deps.ts';
 import { wiringChecks } from '../src/wiring.ts';
 
-const ALL = ['anthropic/claude-opus-5-5', 'anthropic/claude-sonnet-5-5', 'anthropic/claude-haiku-5-5'];
+const ALL = ['anthropic/claude-opus-5-6', 'anthropic/claude-sonnet-5-6', 'anthropic/claude-haiku-5-5'];
 let home: string;
 
 beforeEach(() => {
@@ -52,13 +52,13 @@ describe('models available (doctor)', () => {
   it('passes when every model the run would use is listed', async () => {
     const { c } = await check(ALL);
     expect(c).toMatchObject({ ok: true, hard: true });
-    expect(c.detail).toContain('anthropic/claude-sonnet-5-5');
+    expect(c.detail).toContain('anthropic/claude-sonnet-5-6');
   });
 
   it('a missing default is a hard FAIL naming the agents, the profile key and the env var', async () => {
-    const { c } = await check(['anthropic/claude-opus-5-5', 'anthropic/claude-haiku-5-5']);
+    const { c } = await check(['anthropic/claude-opus-5-6', 'anthropic/claude-haiku-5-5']);
     expect(c).toMatchObject({ ok: false, hard: true });
-    expect(c.detail).toContain('anthropic/claude-sonnet-5-5');
+    expect(c.detail).toContain('anthropic/claude-sonnet-5-6');
     expect(c.detail).toContain('fixer');
     expect(c.detail).toContain('models.fixer');
     expect(c.detail).toContain('NIGHTGEM_FIXER_MODEL');
@@ -82,7 +82,7 @@ describe('models available (doctor)', () => {
   });
 
   it('an available env override passes even when the default is missing', async () => {
-    const { c } = await check(['anthropic/claude-opus-5-5', 'anthropic/claude-haiku-5-5', 'openai/gpt-9'], {
+    const { c } = await check(['anthropic/claude-opus-5-6', 'anthropic/claude-haiku-5-5', 'openai/gpt-9'], {
       NIGHTGEM_FIXER_MODEL: 'openai/gpt-9',
       NIGHTGEM_DESIGNER_MODEL: 'openai/gpt-9',
     });

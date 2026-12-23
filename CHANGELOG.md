@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Built-in model defaults are now `anthropic/claude-opus-5-6` (orchestrator, oracle) and `anthropic/claude-sonnet-5-6` (fixer, designer). Set `models` in your profile to stay on the 5.5 models. Unknown models are priced as Opus 5.6
+
 ## [0.2.1] - 2026-10-30
 
 Runs check their own work harder: reviews loop until fixed and fail closed, every success criterion is traced to evidence, risky tasks get their own review, the report flags silenced checks, and a retrospective command turns run friction into fixes.

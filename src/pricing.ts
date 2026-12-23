@@ -29,6 +29,8 @@ export interface TokenCounts {
  * a reported cost.
  */
 export const APPROXIMATE_RATES_USD_PER_MTOK = {
+  'claude-opus-5-6': { input: 5, output: 25, cacheRead: 0.5, cacheWrite: 6.25 },
+  'claude-sonnet-5-6': { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3.75 },
   'claude-opus-5-5': { input: 5, output: 25, cacheRead: 0.5, cacheWrite: 6.25 },
   'claude-sonnet-5-5': { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3.75 },
   'claude-haiku-5-5': { input: 1, output: 5, cacheRead: 0.1, cacheWrite: 1.25 },
@@ -37,7 +39,7 @@ export const APPROXIMATE_RATES_USD_PER_MTOK = {
 export type PricedModel = keyof typeof APPROXIMATE_RATES_USD_PER_MTOK;
 
 /** Models that are not in the table are priced as Opus (the most expensive, so budgets stay safe). */
-export const FALLBACK_MODEL: PricedModel = 'claude-opus-5-5';
+export const FALLBACK_MODEL: PricedModel = 'claude-opus-5-6';
 
 /** Strip an optional `providerID/` prefix. */
 function bareModelId(modelId: string): string {

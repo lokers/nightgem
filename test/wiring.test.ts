@@ -129,7 +129,7 @@ function writeRun(extra: Record<string, unknown> = {}): RunManifest {
     controlDir: paths.controlDir,
     runDir: paths.runDir,
     xdgDataHome: paths.xdgDataHome,
-    model: 'anthropic/claude-opus-5-5',
+    model: 'anthropic/claude-opus-5-6',
     createdAt: new Date().toISOString(),
     ...extra,
   });
@@ -166,7 +166,7 @@ describe('resolveRunContext (profile -> snapshot)', () => {
     expect(ctx.instructions).toMatchObject({ path: instr, text: 'Be careful in acme-api.' });
     expect(ctx.instructions.sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(ctx.models.fixer).toEqual({ model: 'openai/gpt-9', variant: 'high' });
-    expect(ctx.models.orchestrator).toEqual({ model: 'anthropic/claude-opus-5-5', variant: 'high' });
+    expect(ctx.models.orchestrator).toEqual({ model: 'anthropic/claude-opus-5-6', variant: 'high' });
     expect(ctx.skills.available.map((x) => x.name).sort()).toEqual(['idea-refine', 'release-notes']);
     expect(ctx.skills.excludedRequired).toEqual(['spec-driven-development']);
     expect(ctx.safety.workspaceRoot).toBe(workspaceRoot);
@@ -183,8 +183,8 @@ describe('resolveRunContext (profile -> snapshot)', () => {
     expect(ctx.smallModel).toBe('openai/tiny');
     expect(ctx.model).toBe(ctx.models.orchestrator!.model);
     writeProfileFile();
-    const dflt = resolve({ NIGHTGEM_MODEL: 'anthropic/claude-sonnet-5-5' });
-    expect(dflt).toMatchObject({ model: 'anthropic/claude-sonnet-5-5', smallModel: 'anthropic/claude-haiku-5-5' });
+    const dflt = resolve({ NIGHTGEM_MODEL: 'anthropic/claude-sonnet-5-6' });
+    expect(dflt).toMatchObject({ model: 'anthropic/claude-sonnet-5-6', smallModel: 'anthropic/claude-haiku-5-5' });
   });
 
   it('a missing profile throws a ProfileError with code "missing" (the caller reports one FAIL)', () => {
@@ -224,15 +224,15 @@ describe('resolveRunContext (profile -> snapshot)', () => {
 
   it('model precedence: launch env > profile > built-in defaults', () => {
     writeProfileFile({ models: { orchestrator: 'openai/gpt-9#max', fixer: 'openai/gpt-9', explorer: 'openai/mini' } });
-    const ctx = resolve({ NIGHTGEM_FIXER_MODEL: 'anthropic/claude-opus-5-5#xhigh' });
-    expect(ctx.models.fixer).toEqual({ model: 'anthropic/claude-opus-5-5', variant: 'xhigh' }); // env wins
+    const ctx = resolve({ NIGHTGEM_FIXER_MODEL: 'anthropic/claude-opus-5-6#xhigh' });
+    expect(ctx.models.fixer).toEqual({ model: 'anthropic/claude-opus-5-6', variant: 'xhigh' }); // env wins
     expect(ctx.models.explorer).toEqual({ model: 'openai/mini', variant: 'low' }); // profile, built-in variant
     expect(ctx.models.orchestrator).toEqual({ model: 'openai/gpt-9', variant: 'max' }); // profile
     expect(ctx.models.oracle).toEqual({ model: 'openai/gpt-9', variant: 'xhigh' }); // follows the run model
-    expect(ctx.models.designer).toEqual({ model: 'anthropic/claude-sonnet-5-5', variant: 'medium' }); // default
+    expect(ctx.models.designer).toEqual({ model: 'anthropic/claude-sonnet-5-6', variant: 'medium' }); // default
     expect(ctx.models.observer).toEqual({ model: 'anthropic/claude-haiku-5-5' });
-    const envRun = resolve({ NIGHTGEM_MODEL: 'anthropic/claude-sonnet-5-5', NIGHTGEM_SMALL_MODEL: 'openai/tiny' });
-    expect(envRun.models.orchestrator).toEqual({ model: 'anthropic/claude-sonnet-5-5', variant: 'high' }); // env drops the profile's variant
+    const envRun = resolve({ NIGHTGEM_MODEL: 'anthropic/claude-sonnet-5-6', NIGHTGEM_SMALL_MODEL: 'openai/tiny' });
+    expect(envRun.models.orchestrator).toEqual({ model: 'anthropic/claude-sonnet-5-6', variant: 'high' }); // env drops the profile's variant
     expect(envRun.models.observer).toEqual({ model: 'openai/tiny' });
   });
 
@@ -479,7 +479,7 @@ describe('deps construct without side effects', () => {
     expect(d.orchestratorEntry).toBe(ORCHESTRATOR_ENTRY);
     expect(d.orchestratorEntry).toBe(join(REPO_ROOT, 'bin', 'nightgem-orchestrator.mjs'));
     expect(existsSync(d.orchestratorEntry)).toBe(true);
-    expect(d.model).toBe('anthropic/claude-opus-5-5');
+    expect(d.model).toBe('anthropic/claude-opus-5-6');
     expect(await d.readManifest(SLUG)).toBeUndefined();
     expect(await d.readControlFlags(join(home, 'Library', 'Application Support', 'other-tool', SLUG))).toBeUndefined();
     expect(await d.lockIsFree()).toBe(true);
@@ -489,10 +489,10 @@ describe('deps construct without side effects', () => {
   it('NIGHTGEM_MODEL overrides the model; the profile model applies without it; a broken profile falls back to the env', () => {
     writeProfileFile({ models: { orchestrator: 'openai/gpt-9' } });
     expect(realCliDeps(home, { env: {} }).model).toBe('openai/gpt-9');
-    expect(realCliDeps(home, { env: { NIGHTGEM_MODEL: 'anthropic/claude-sonnet-5-5' } }).model).toBe('anthropic/claude-sonnet-5-5');
+    expect(realCliDeps(home, { env: { NIGHTGEM_MODEL: 'anthropic/claude-sonnet-5-6' } }).model).toBe('anthropic/claude-sonnet-5-6');
     rmSync(join(home, '.config'), { recursive: true });
-    expect(realCliDeps(home, { env: {} }).model).toBe('anthropic/claude-opus-5-5');
-    expect(realCliDeps(home, { env: { NIGHTGEM_MODEL: 'anthropic/claude-sonnet-5-5' } }).model).toBe('anthropic/claude-sonnet-5-5');
+    expect(realCliDeps(home, { env: {} }).model).toBe('anthropic/claude-opus-5-6');
+    expect(realCliDeps(home, { env: { NIGHTGEM_MODEL: 'anthropic/claude-sonnet-5-6' } }).model).toBe('anthropic/claude-sonnet-5-6');
   });
 
   it('realOrchestratorDeps: reads RUN.json only; ledger and flags come from the manifest, nothing is written', () => {
@@ -507,7 +507,7 @@ describe('deps construct without side effects', () => {
     expect(d.sandbox).toBe(false);
     // home, workspaceRoot + the run tmp dir, plus the snapshot's resolved models and safety inputs
     expect(d.serverInput).toMatchObject({ home, workspaceRoot, tmpDir: runTmpDir(SLUG), safety: { workspaceRoot } });
-    expect(d.serverInput.agentModels?.fixer).toEqual({ model: 'anthropic/claude-sonnet-5-5', variant: 'high' });
+    expect(d.serverInput.agentModels?.fixer).toEqual({ model: 'anthropic/claude-sonnet-5-6', variant: 'high' });
     expect(d.tmpDir).toBe(runTmpDir(SLUG));
     expect(d.ledger.budgetUsd).toBe(42);
     expect(d.ledger.softPct).toBe(0.8);
@@ -606,10 +606,10 @@ describe('deps construct without side effects', () => {
   });
 
   it('the launch-time NIGHTGEM_<AGENT>_MODEL overrides reach the server input through the snapshot', () => {
-    seedContext({}, { NIGHTGEM_FIXER_MODEL: 'anthropic/claude-opus-5-5', NIGHTGEM_DESIGNER_MODEL: 'openai/gpt-9#high' });
+    seedContext({}, { NIGHTGEM_FIXER_MODEL: 'anthropic/claude-opus-5-6', NIGHTGEM_DESIGNER_MODEL: 'openai/gpt-9#high' });
     writeRun();
     const d = realOrchestratorDeps(SLUG, home, { env: {} });
-    expect(d.serverInput.agentModels).toMatchObject({ fixer: { model: 'anthropic/claude-opus-5-5', variant: 'high' }, designer: { model: 'openai/gpt-9', variant: 'high' } });
+    expect(d.serverInput.agentModels).toMatchObject({ fixer: { model: 'anthropic/claude-opus-5-6', variant: 'high' }, designer: { model: 'openai/gpt-9', variant: 'high' } });
     expect(agentModelOverrides({})).toBeUndefined();
     expect(() => agentModelOverrides({ NIGHTGEM_ORACLE_MODEL: 'nomodel' })).toThrow(/Invalid model/);
   });
@@ -912,7 +912,7 @@ describe('signals', () => {
 
 describe('doctor checks and bin resolution', () => {
   const exec = (models: string, code = 0): ExecFn => async () => ({ stdout: models, stderr: '', exitCode: code });
-  const ALL = 'anthropic/claude-opus-5-5\nanthropic/claude-haiku-5-5\nanthropic/claude-sonnet-5-5\n';
+  const ALL = 'anthropic/claude-opus-5-6\nanthropic/claude-haiku-5-5\nanthropic/claude-sonnet-5-6\n';
 
   /** A machine that satisfies every environment check: slim 3.x configured and cached, the 5 core skills installed. */
   function healthyHome(extraProfile: Record<string, unknown> = {}): void {
@@ -933,7 +933,7 @@ describe('doctor checks and bin resolution', () => {
     healthyHome();
     const checks = await run(ALL);
     expect(checks.filter((c) => !c.ok)).toEqual([]);
-    expect(checks.find((c) => c.name === 'models available')!.detail).toContain('anthropic/claude-sonnet-5-5');
+    expect(checks.find((c) => c.name === 'models available')!.detail).toContain('anthropic/claude-sonnet-5-6');
     expect(checks.map((c) => c.name)).toEqual(expect.arrayContaining(['orchestrator entry', 'guard plugin', 'ssh fetch-only wrapper', 'profile', 'oh-my-opencode-slim', 'required skills', 'probe corpus', 'no ancestor opencode config', 'models available']));
   });
 

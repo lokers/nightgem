@@ -45,7 +45,7 @@ export interface RenderRunConfigInput {
   /**
    * Optional per-agent overrides, `agent -> { model: "providerID/modelID", variant? }`, merged over
    * `defaultAgentModels(model, smallModel)` and `DEFAULT_AGENT_VARIANTS` (orchestrator/oracle: model; fixer/designer:
-   * sonnet-5-5; explorer/librarian: haiku-5-5; observer: smallModel). An override's variant wins over the default variant;
+   * sonnet-5-6; explorer/librarian: haiku-5-5; observer: smallModel). An override's variant wins over the default variant;
    * an override without one keeps the default variant of that agent.
    */
   agentModels?: Partial<Record<string, AgentModelOverride>>;
@@ -233,7 +233,7 @@ export const SLIM_AGENTS_HEAVY = ['orchestrator', 'oracle', 'fixer', 'designer']
 export const SLIM_AGENTS_LIGHT = ['explorer', 'librarian', 'observer'] as const;
 
 /** Per-agent defaults (the usual slim preset): fixer/designer run on Sonnet, explorer/librarian on Haiku. */
-export const DEFAULT_FIXER_MODEL = 'anthropic/claude-sonnet-5-5';
+export const DEFAULT_FIXER_MODEL = 'anthropic/claude-sonnet-5-6';
 export const DEFAULT_SCOUT_MODEL = 'anthropic/claude-haiku-5-5';
 
 /** Reasoning variants of the default slim preset (`~/.config/opencode/oh-my-opencode-slim.json`, field `variant`). `observer` has none. */

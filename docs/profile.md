@@ -70,7 +70,7 @@ The profile is the only source of user-specific facts. It is JSONC, validated wi
 
 **Precedence:** `NIGHTGEM_<AGENT>_MODEL` at launch time, then the profile's `models`, then the built-in defaults. The result is frozen into the run snapshot.
 
-Built-in defaults are Anthropic ids: `anthropic/claude-opus-5-5` for the orchestrator and oracle (`NIGHTGEM_MODEL`), `anthropic/claude-sonnet-5-5` for the fixer and designer, `anthropic/claude-haiku-5-5` for the explorer, librarian and small model (`NIGHTGEM_SMALL_MODEL`). Cost estimates are priced per model, so a medium-model-heavy run costs noticeably less than an all-large one.
+Built-in defaults are Anthropic ids: `anthropic/claude-opus-5-6` for the orchestrator and oracle (`NIGHTGEM_MODEL`), `anthropic/claude-sonnet-5-6` for the fixer and designer, `anthropic/claude-haiku-5-5` for the explorer, librarian and small model (`NIGHTGEM_SMALL_MODEL`). Cost estimates are priced per model, so a medium-model-heavy run costs noticeably less than an all-large one.
 
 If you use another provider, set **every** agent key in `models` (orchestrator, oracle, fixer, designer, explorer, librarian, observer). `doctor` hard-fails when a model the run would use is unavailable, and the message names `models.<agent>` and `NIGHTGEM_<AGENT>_MODEL`. `doctor` lists models the way a run sees them, with an empty `XDG_DATA_HOME`: providers authenticated only through `~/.local/share/opencode/auth.json` are not listed (a run cannot use them either), while providers configured in `opencode.json` (with `{file:}` or env keys) are. A malformed `NIGHTGEM_<AGENT>_MODEL` is a failure, not a silent fallback.
 

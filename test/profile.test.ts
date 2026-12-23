@@ -60,7 +60,7 @@ const input: RenderRunConfigInput = {
   runDir: runDir(SLUG, WORKSPACE),
   controlDir: controlDir(SLUG, HOME),
   tmpDir: TMP,
-  model: 'anthropic/claude-opus-5-5',
+  model: 'anthropic/claude-opus-5-6',
   smallModel: 'anthropic/claude-haiku-5-5',
   guardDir: '/abs/nightgem/profile/guard',
   // workspace-specific inputs: the baseline every test below renders with unless it says otherwise
@@ -368,13 +368,13 @@ describe('renderRunConfig: .run dir', () => {
 describe('renderRunConfig: slimOverrides', () => {
   const slim = rendered.slimOverrides;
   it('defaults: orchestrator/oracle run the run model, fixer/designer Sonnet, explorer/librarian Haiku, observer the small model', () => {
-    expect(DEFAULT_FIXER_MODEL).toBe('anthropic/claude-sonnet-5-5');
+    expect(DEFAULT_FIXER_MODEL).toBe('anthropic/claude-sonnet-5-6');
     expect(DEFAULT_SCOUT_MODEL).toBe('anthropic/claude-haiku-5-5');
     expect(slim.agents).toEqual({
       orchestrator: { model: input.model, variant: 'high' },
       oracle: { model: input.model, variant: 'xhigh' },
-      fixer: { model: 'anthropic/claude-sonnet-5-5', variant: 'high' },
-      designer: { model: 'anthropic/claude-sonnet-5-5', variant: 'medium' },
+      fixer: { model: 'anthropic/claude-sonnet-5-6', variant: 'high' },
+      designer: { model: 'anthropic/claude-sonnet-5-6', variant: 'medium' },
       explorer: { model: 'anthropic/claude-haiku-5-5', variant: 'low' },
       librarian: { model: 'anthropic/claude-haiku-5-5', variant: 'low' },
       observer: { model: input.smallModel },
@@ -397,9 +397,9 @@ describe('renderRunConfig: slimOverrides', () => {
   it('agentModels overrides model and variant per agent (and may add one); the override variant wins, otherwise the default stays', () => {
     const custom = renderRunConfig({
       ...input,
-      agentModels: { fixer: { model: 'anthropic/claude-opus-5-5', variant: 'medium' }, explorer: { model: 'openai/gpt-x' }, oracle: { model: 'p/o', variant: 'high' }, extra: { model: 'p/m' } },
+      agentModels: { fixer: { model: 'anthropic/claude-opus-5-6', variant: 'medium' }, explorer: { model: 'openai/gpt-x' }, oracle: { model: 'p/o', variant: 'high' }, extra: { model: 'p/m' } },
     });
-    expect(custom.slimOverrides.agents.fixer).toEqual({ model: 'anthropic/claude-opus-5-5', variant: 'medium' });
+    expect(custom.slimOverrides.agents.fixer).toEqual({ model: 'anthropic/claude-opus-5-6', variant: 'medium' });
     expect(custom.slimOverrides.agents.explorer).toEqual({ model: 'openai/gpt-x', variant: 'low' });
     expect(custom.slimOverrides.agents.oracle).toEqual({ model: 'p/o', variant: 'high' });
     expect(custom.slimOverrides.agents.extra).toEqual({ model: 'p/m' });

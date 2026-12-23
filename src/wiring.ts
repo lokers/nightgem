@@ -60,10 +60,10 @@ import { createWatchdog } from './watchdog.ts';
 /** Repo root (this file is `src/wiring.ts`). */
 export const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const ORCHESTRATOR_ENTRY = join(REPO_ROOT, 'bin', `${APP}-orchestrator.mjs`);
-export const DEFAULT_MODEL = 'anthropic/claude-opus-5-5';
+export const DEFAULT_MODEL = 'anthropic/claude-opus-5-6';
 export const DEFAULT_SMALL_MODEL = 'anthropic/claude-haiku-5-5';
 /** Default model of the fixer and designer (`renderRunConfig` applies it; `doctor` checks it is available). */
-export const DEFAULT_WORKER_MODEL = 'anthropic/claude-sonnet-5-5';
+export const DEFAULT_WORKER_MODEL = 'anthropic/claude-sonnet-5-6';
 /** Agents whose model can be overridden with `NIGHTGEM_<AGENT>_MODEL` (`provider/model` or `provider/model#variant`). */
 export const OVERRIDABLE_AGENTS = ['fixer', 'designer', 'explorer', 'librarian', 'oracle'] as const;
 export const CANARY_MAX_COST_USD = 0.05;

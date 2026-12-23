@@ -77,7 +77,7 @@ function makeDeps(over: Partial<CliDeps> = {}): CliDeps {
     home,
     nodePath: '/n/bin/node',
     orchestratorEntry: '/o/nightgem-orchestrator.mjs',
-    model: 'anthropic/claude-opus-5-5',
+    model: 'anthropic/claude-opus-5-6',
     uid: 501,
     now: () => NOW,
     resolveRunContext: async () => makeRunContext(workspaceRoot),
@@ -151,7 +151,7 @@ function seedManifest(over: Record<string, unknown> = {}): RunManifest {
     controlDir: p.controlDir,
     runDir: p.runDir,
     xdgDataHome: p.xdgDataHome,
-    model: 'anthropic/claude-opus-5-5',
+    model: 'anthropic/claude-opus-5-6',
     createdAt: NOW.toISOString(),
     costUsd: 42.5,
     knownSessionIds: ['s1', 's2', 's3'],
@@ -451,7 +451,7 @@ describe('report and commander surface', () => {
   it('realCliDeps is wired: real entry path, no "not wired" stubs', async () => {
     const d = realCliDeps(home);
     expect(d.orchestratorEntry).toMatch(/bin\/nightgem-orchestrator\.mjs$/);
-    expect(d.model).toBe(process.env.NIGHTGEM_MODEL ?? 'anthropic/claude-opus-5-5');
+    expect(d.model).toBe(process.env.NIGHTGEM_MODEL ?? 'anthropic/claude-opus-5-6');
     await expect(d.readManifest('nope')).rejects.toThrow(/Profile not found/); // the workspace comes from the profile
     expect(await d.lockIsFree()).toBe(true);
   });
@@ -850,7 +850,7 @@ describe('name-agnostic run lookup (AD3)', () => {
       controlDir,
       runDir: p.runDir,
       xdgDataHome: join(controlDir, 'xdg-data'),
-      model: 'anthropic/claude-opus-5-5',
+      model: 'anthropic/claude-opus-5-6',
       createdAt: NOW.toISOString(),
       ...(version === 2 ? { workspaceRoot } : {}),
     };
